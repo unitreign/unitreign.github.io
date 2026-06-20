@@ -11,14 +11,14 @@
   });
 
   // ── DOM ───────────────────────────────────────────────────────────────────
-  const iframe = document.getElementById('contribIframe');
+  const contribGraph = document.getElementById('contribGraph');
   const canvas = document.getElementById('snakeCanvas');
   const ctx    = canvas.getContext('2d');
   let snakeVisible = false;
 
   function showSnake() {
     snakeVisible = true;
-    iframe.style.display = 'none';
+    contribGraph.style.display = 'none';
     canvas.style.display = 'block';
     if (!booted) boot(); else { init(); startLoop(); }
   }
@@ -26,7 +26,7 @@
     snakeVisible = false;
     stopLoop();
     canvas.style.display = 'none';
-    iframe.style.display = 'block';
+    contribGraph.style.display = 'block';
   }
 
   // ── Palette ───────────────────────────────────────────────────────────────
@@ -118,7 +118,7 @@
 
   function boot() {
     booted = true;
-    if (!canvas.width) applySize(canvas.offsetWidth || iframe.offsetWidth || 400, 150);
+    if (!canvas.width) applySize(canvas.offsetWidth || contribGraph.offsetWidth || 400, 150);
     init();
     startLoop();
   }

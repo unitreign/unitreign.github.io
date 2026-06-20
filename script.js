@@ -22,31 +22,35 @@ const SHOW_BLOG = 0; // 1 = show projects/blog tabs + blog tab, 0 = projects onl
 // Theme
 function toggleTheme() {
   const html = document.documentElement;
-  const iframe = document.getElementById('contribIframe');
   if (html.dataset.theme === 'dark') {
     html.dataset.theme = 'light';
     localStorage.setItem('theme', 'light');
-    iframe.src = 'https://commit-palette.vercel.app?username=unitreign&colors=d4cfc6,d4c9e8,b5a0d4,9478bc,7c4dba,1a1a1a&months=6';
   } else {
     html.dataset.theme = 'dark';
     localStorage.setItem('theme', 'dark');
-    iframe.src = 'https://commit-palette.vercel.app?username=unitreign&colors=33312c,2d2848,4a3d72,6b56a0,9b6fd4,e8e4dc&months=6';
   }
   if (typeof snakeApplyTheme === 'function') snakeApplyTheme();
 }
 
 const savedTheme = localStorage.getItem('theme') || 'dark';
 document.documentElement.dataset.theme = savedTheme;
-const iframe = document.getElementById('contribIframe');
-if (savedTheme === 'light') {
-  iframe.src = 'https://commit-palette.vercel.app?username=unitreign&colors=d4cfc6,d4c9e8,b5a0d4,9478bc,7c4dba,1a1a1a&months=6';
+
+// Readability (comfort reading mode)
+function toggleReadability() {
+  const html = document.documentElement;
+  if (html.dataset.readability === 'comfort') {
+    delete html.dataset.readability;
+    localStorage.setItem('readability', 'default');
+  } else {
+    html.dataset.readability = 'comfort';
+    localStorage.setItem('readability', 'comfort');
+  }
 }
 
-window.addEventListener('message', (e) => {
-  if (e.data && e.data.commitPaletteHeight) {
-    document.getElementById('contribIframe').style.height = e.data.commitPaletteHeight + 'px';
-  }
-});
+const savedReadability = localStorage.getItem('readability');
+if (savedReadability === 'comfort') {
+  document.documentElement.dataset.readability = 'comfort';
+}
 
 // Clock
 function tick() {
