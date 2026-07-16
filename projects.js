@@ -22,6 +22,18 @@ const PROJECTS = [
     { href: 'https://spark.reign.fyi/', icon: 'fa-solid fa-arrow-up-right-from-square', title: 'view project' }
   ]
 },
+{
+  hidden: false,
+  category: 'xteink',
+  title: 'nous',
+  status: 'oss',
+  description: 'custom firmware fork for the xteink x4 e-ink reader. adds reading stats, auto-sleep, hidden books, batch convert, and more.',
+  tags: ['c++', 'esp32', 'firmware'],
+  links: [
+    { href: 'https://nous.reign.fyi', icon: 'fa-solid fa-arrow-up-right-from-square', title: 'view project' },
+    { href: 'https://github.com/unitreign/nous', icon: 'fa-brands fa-github', title: 'view on github' }
+  ]
+},
   {
   hidden: false,
   category: 'desktop',
@@ -116,6 +128,7 @@ const PROJECTS = [
 
 const CATEGORY_LABELS = {
   echo: 'snowsky echo',
+  xteink: 'xteink',
   desktop: 'desktop',
   web: 'web',
   koreader: 'koreader plugins'
@@ -123,7 +136,7 @@ const CATEGORY_LABELS = {
 
 // Controls the left-to-right order of category filter pills.
 // Reorder this list to change the sort — independent of project array order.
-const CATEGORY_ORDER = ['echo', 'koreader', 'desktop', 'web'];
+const CATEGORY_ORDER = ['echo', 'xteink', 'koreader', 'desktop', 'web'];
 
 let activeCategory = 'all';
 let searchQuery = '';
