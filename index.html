@@ -1,165 +1,32 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>REIGN // Device v3</title>
-  <meta name="description" content="REIGN builds software, e-reader firmware, device tools and games. What I make is what I need at that time.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wdth,wght@75..100,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-
-  <!-- set theme before first paint so there's no flash -->
-  <script>(function(){try{var t=localStorage.getItem("reign-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reign</title>
+<meta name="description" content="Small software, and exactly what it runs on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("reign-theme") || "" } catch {}</script>
 </head>
 <body>
-
-<div class="device">
-  <div class="bezel-top">
-    <span class="lamp" id="power" title="Power"><i aria-hidden="true"></i>Power</span>
-    <span>UNIT · REIGN 01 · <span class="copy">©</span> 2026</span>
+<header><h1>Reign</h1><a href="https://github.com/unitreign">GitHub</a><button id="theme" aria-label="Dark mode"><i></i></button></header>
+<main>
+  <p class="tagline" id="tagline"></p>
+  <div class="dial" id="dial">
+    <ul id="ring"></ul>
+    <p class="hub" id="hub"></p>
   </div>
-
-  <div class="screen">
-    <header>
-      <div class="logo">REIGN</div>
-      <div class="statement">what I make is what I need at that time.<small>solo, tinkering, coding. the tools here get used daily or close to it.</small></div>
-    </header>
-
-    <div class="toolbar">
-      <div class="tabs" role="tablist" aria-label="Sections">
-        <button class="icon-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" title="Projects" aria-label="Projects">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="lbl">Projects</span>
-        </button>
-        <button class="icon-btn" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" title="Log" aria-label="Log">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><rect x="3" y="5" width="2" height="2" class="fill"/><rect x="3" y="11" width="2" height="2" class="fill"/><rect x="3" y="17" width="2" height="2" class="fill"/></svg><span class="lbl">Log</span>
-        </button>
-        <button class="icon-btn" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" title="About" aria-label="About">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="17"/><rect x="11.2" y="7" width="1.6" height="1.6" class="fill"/></svg><span class="lbl">About</span>
-        </button>
-      </div>
-
-      <div class="utils">
-        <div class="pop-wrap">
-          <button class="icon-btn" id="theme" aria-pressed="false" title="Switch theme (hover or hold for colors)" aria-label="Switch to light theme">
-            <svg class="ico" id="theme-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-          </button>
-          <div class="palette" id="palette" role="group" aria-label="Accent color" hidden></div>
-        </div>
-        <a class="icon-btn" href="https://github.com/unitreign" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub profile">
-          <svg class="ico fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.21 11.19.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.92 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- projects: list + (desktop) detail pane, filled by script.js -->
-    <main class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
-      <div class="listcol">
-        <div class="list-head">
-          <span class="lab">Sort</span>
-          <label class="sr" for="sort">Sort projects by</label>
-          <select id="sort">
-            <option value="no">No.</option>
-            <option value="name">Name</option>
-            <option value="status">Status</option>
-            <option value="cat">Category</option>
-          </select>
-          <button class="dir" id="dir" data-dir="asc" aria-label="Toggle sort direction" title="Toggle direction">
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 11 9H1z"/></svg>
-          </button>
-        </div>
-        <div class="rows" id="rows"></div>
-      </div>
-      <aside class="detail" id="detail" aria-live="polite"></aside>
-    </main>
-
-    <!-- log: GitHub commits, filled by script.js -->
-    <section class="panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
-      <div class="logs" id="logs"></div>
-    </section>
-
-    <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
-      <div class="about">
-        <div>
-          <div class="sec">About</div>
-          <h3>REIGN</h3>
-          <p>Solo developer. Tinkering, coding, and building tools for the devices I actually use. Most projects start with a handheld or e-reader that could do more.</p>
-        </div>
-        <div>
-          <div class="sec">What I make</div>
-          <ul>
-            <li>Device firmware and custom builds</li>
-            <li>Browser-based editors and tools</li>
-            <li>Small indie games</li>
-          </ul>
-        </div>
-        <div>
-          <div class="sec">Stack</div>
-          <ul>
-            <li>JavaScript</li>
-            <li>Python</li>
-            <li>Kotlin (Android)</li>
-            <li>React, Node.js</li>
-            <li>HTML/CSS</li>
-          </ul>
-        </div>
-        <div>
-          <div class="sec">Skills</div>
-          <ul>
-            <li>Android development</li>
-            <li>Browser extensions</li>
-            <li>Responsive design</li>
-            <li>API integration</li>
-          </ul>
-        </div>
-        <div>
-          <div class="sec">Status key</div>
-          <ul>
-            <li>Maintained: actively updated</li>
-            <li>Occasional: updated when needed</li>
-            <li>Complete: works as built, no updates planned</li>
-          </ul>
-        </div>
-        <div>
-          <div class="sec">Find me</div>
-          <a class="btn primary" href="https://github.com/unitreign" target="_blank" rel="noopener">github.com/unitreign ↗</a>
-        </div>
-      </div>
-    </section>
+  <div class="info">
+    <div id="info" aria-live="polite"></div>
   </div>
-</div>
-
-<!-- project modal (phones) -->
-<dialog id="dlg" aria-labelledby="dlg-name">
-  <div class="dlg-top">
-    <span id="dlg-num">01 / 06</span>
-    <button class="x" id="dlg-close" aria-label="Close">✕</button>
-  </div>
-  <div class="dlg-stage">
-    <div class="dlg-body" id="dlg-bodyel">
-      <h3 id="dlg-name"></h3>
-      <div class="cat" id="dlg-cat"></div>
-      <ul class="stack" id="dlg-stack"></ul>
-      <p id="dlg-desc"></p>
-      <p class="note" id="dlg-note" hidden></p>
-      <dl>
-        <dt>Status</dt><dd id="dlg-status"></dd>
-        <dt>Link</dt><dd id="dlg-url"></dd>
-      </dl>
-    </div>
-  </div>
-  <div class="dlg-foot">
-    <div class="pair">
-      <button class="btn" id="dlg-prev" aria-label="Previous project">← Prev</button>
-      <button class="btn" id="dlg-next" aria-label="Next project">Next →</button>
-    </div>
-    <a class="btn" id="dlg-site" target="_blank" rel="noopener" hidden>Visit site ↗</a>
-    <a class="btn primary" id="dlg-open" target="_blank" rel="noopener">Open ↗</a>
-  </div>
-</dialog>
-
+  <noscript>The project list needs JavaScript. It's all on GitHub too.</noscript>
+</main>
+<dialog id="carcosa" aria-label="Carcosa" tabindex="-1"><div></div><small><a href="https://freesound.org/people/joedeshon/sounds/117087/">Click</a> by joedeshon, trimmed, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></dialog>
+<script src="projects.js"></script>
+<script src="carcosa.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

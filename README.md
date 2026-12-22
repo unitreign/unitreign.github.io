@@ -3,25 +3,35 @@
 Personal site. Plain HTML/CSS/JS, no build step, served straight from GitHub Pages.
 
 ```
-index.html   markup
-style.css    styles (phone layout first, desktop split view at 821px+)
-script.js    projects, log, theme, modal, background dot sheet
+projects.js   tagline and project list, the only file to edit
+index.html    markup
+style.css     styles
+app.js        builds the page, wheel, theme toggle
+carcosa.js    nothing to see here
+click.wav     sound
 ```
 
-## Editing
+## Adding a project
 
-Everything you'd normally touch is at the top of `script.js`:
+Add a block to `projects.js`:
 
-- `PROJECTS` - the project list. Add/remove/reorder entries, sorting is handled.
-- `LOG_REPOS` - repos pulled into the Log tab and the desktop commit ticker.
-- `PALETTES` - accent colors (dark + light version each).
+```js
+{
+  name: "New thing",
+  for: "KOReader",
+  what: "What it does.",
+  links: { "Get it": "https://..." }
+}
+```
+
+`kind`, `status`, `stack` and `hidden: true` are optional. Order in the file is the order on the wheel.
 
 ## Running locally
-
-Any static server works:
 
 ```
 python -m http.server 8000
 ```
 
-The Log tab hits the GitHub API directly (unauthenticated, 60 req/hr), responses are cached in localStorage with ETags so reloads are cheap.
+## Credits
+
+`click.wav` is [seatbelt_click.wav](https://freesound.org/people/joedeshon/sounds/117087/) by joedeshon, trimmed, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
