@@ -64,9 +64,15 @@ Lost Carcosa.`.split("\n\n").map(v => `<p>${v}</p>`).join("");
   const full = () => hub().replace(/^circle\([\d.]+px/, "circle(" + Math.hypot(innerWidth, innerHeight) * 1.5 + "px");
   const play = (frames, ms) => el.animate(frames, { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : ms, fill: "both" });
 
+  /* the wheel's own text leaves before the yellow comes, and returns after it's gone */
+  const quiet = on => document.getElementById("hub").classList.toggle("quiet", on);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
   const open = async () => {
     if (busy || el.open) return;
     busy = true; runs = [];
+    quiet(true);
+    await wait(400);
     const blue = getComputedStyle(document.getElementById("hub")).backgroundColor, yellow = "#f3c62e";
     const a = play([
       { clipPath: hub(), backgroundColor: blue, easing: "ease-in-out" },
@@ -83,6 +89,7 @@ Lost Carcosa.`.split("\n\n").map(v => `<p>${v}</p>`).join("");
     if (busy || !el.open) return;
     busy = true;
     el.classList.remove("read");
+    await wait(300);
     const blue = getComputedStyle(document.getElementById("hub")).backgroundColor, yellow = getComputedStyle(el).backgroundColor;
     const a = play([
       { clipPath: full(), backgroundColor: yellow, easing: "cubic-bezier(.6,0,.2,1)" },
@@ -91,6 +98,7 @@ Lost Carcosa.`.split("\n\n").map(v => `<p>${v}</p>`).join("");
     await a.finished;
     el.close();
     a.cancel();
+    quiet(false);
     busy = false;
   };
   el.addEventListener("click", e => { if (!e.target.closest("a")) close(); });

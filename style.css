@@ -28,6 +28,8 @@ main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-ite
 .dial li button{display:block;white-space:nowrap;font-weight:500;font-size:calc(var(--name)*var(--fit)*var(--u));line-height:1.1;letter-spacing:-.035em;opacity:.38;transition:opacity .3s,transform .4s var(--ease);cursor:inherit}
 .dial li .on{opacity:1}
 .hub{position:absolute;right:calc(var(--r)*-1);top:50%;width:calc(var(--r)*2);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:var(--hub);color:#fff;display:grid;align-items:center;padding:0 calc(var(--r) + 12px) 0 calc(2.4*var(--u));line-height:1.25}
+.hub{transition:color .4s}
+.hub.quiet{color:transparent}
 .hub span{grid-area:1/1;animation:in .4s .12s ease-out both}
 .hub .out{opacity:0;animation:out .22s ease-in}
 @keyframes out{from{opacity:1}}
